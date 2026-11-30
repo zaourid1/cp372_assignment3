@@ -40,13 +40,45 @@ def build_network():
     return network
 
 
+
 def main():
 
-    network = build_network()
+    print("===== NETWORK SIMULATOR =====")
+    print("1. Fixed topology")
+    print("2. Random topology")
 
-    print("===== NETWORK TOPOLOGY =====")
+    choice = input("Select topology: ")
 
+    if choice == "1":
+        network = build_network()
+
+    elif choice == "2":
+        num_routers = int(input("Number of routers (10-20): "))
+
+        if not 10 <= num_routers <= 20:
+            print("Invalid number of routers")
+            return
+
+        network = Network.generate_random(num_routers)
+
+    else:
+        print("Invalid choice")
+        return
+
+    print("\n===== NETWORK TOPOLOGY =====")
     network.display_topology()
+
+    print("\n===== NETWORK VALIDATION =====")
+    print("Number of routers:", len(network.routers))
+
+    total_links = sum(
+        len(router.neighbors)
+        for router in network.routers.values()
+    ) // 2
+
+    print("Number of links:", total_links)
+    print("Network connected:", network.is_connected())
+
 
 
 if __name__ == "__main__":
